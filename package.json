@@ -1,0 +1,12 @@
+{
+  "name": "ksarovar-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quantum-safe browser wallet (Chrome extension) for the Ksarovar chain",
+  "type": "module",
+  "scripts": {
+    "test": "node test/e2e.mjs",
+    "build:vendor": "sh tools/build-vendor.sh"
+  },
+  "license": "UNLICENSED"
+}

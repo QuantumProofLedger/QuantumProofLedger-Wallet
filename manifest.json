@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Ksarovar Wallet",
+  "version": "1.0.0",
+  "description": "Quantum-safe wallet for the Ksarovar chain: ML-DSA-44 (NIST FIPS 204) accounts, transactions and dapp connections.",
+  "minimum_chrome_version": "111",
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": {
+    "default_title": "Ksarovar Wallet",
+    "default_popup": "src/ui/popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["src/content.js"], "run_at": "document_start" },
+    { "matches": ["http://*/*", "https://*/*"], "js": ["src/inpage.js"], "run_at": "document_start", "world": "MAIN" }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+  }
+}
