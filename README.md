@@ -16,14 +16,14 @@ post-quantum.
 
 1. Open `chrome://extensions` (also works in Brave and Edge, Chromium 111+).
 2. Turn on **Developer mode** (top right).
-3. Click **Load unpacked** and choose this `ksarovar-wallet` folder.
+3. Click **Load unpacked** and choose this folder (`QuantumProofLedger-Wallet`).
 4. Pin it: puzzle icon → pin **Ksarovar Wallet**.
 
 A welcome tab opens. After you change the code, click the reload arrow on the
 extension's card.
 
-Only install one Ksarovar wallet at a time: the chain repo's own
-`wallet/extension` uses the same `window.ksarovar` provider name.
+This is the only Ksarovar wallet: the chain repository (`QuantumProofLedger-Core`)
+holds no wallet code, only the chain-side reference in its `docs/WALLET.md`.
 
 ## First steps
 
@@ -67,7 +67,7 @@ address   = keccak256(publicKey)[12:]
 ```
 
 **Only this wallet** can restore accounts from the phrase. To use an account
-in other tools (`ksr-wallet`, the chain repo's wallet, the faucet), export its
+in other tools (`ksr-wallet`, the faucet), export its
 keystore file or private key: those formats are the chain's own.
 
 ## Compatibility with the chain's tools

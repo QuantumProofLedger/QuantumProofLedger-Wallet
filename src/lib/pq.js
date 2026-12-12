@@ -1,7 +1,7 @@
 // Ksarovar post-quantum keys, transactions and messages (ML-DSA-44, FIPS 204).
 //
 // Same formats as the Ksarovar node and tools (execution/geth/core/types/tx_pq.go,
-// tools/internal/walletcore):
+// tools/cmd/ksr-wallet in QuantumProofLedger-Core):
 //
 //   key      = ML-DSA-44.KeyGen(seed)            seed: 32 bytes (the "private key")
 //   address  = keccak256(publicKey)[12:]

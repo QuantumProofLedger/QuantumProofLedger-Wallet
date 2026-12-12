@@ -25,8 +25,8 @@ const DEFAULT_NETWORKS = [
     rpcUrl: 'http://127.0.0.1:8545',
     chainId: 8897,
     symbol: 'KSR',
-    explorerUrl: 'https://quantum-proof-explorer.vercel.app',
-    faucetUrl: 'https://quantum-proof-explorer.vercel.app',
+    explorerUrl: 'http://127.0.0.1:4321',
+    faucetUrl: 'http://127.0.0.1:3000',
     builtin: true,
   },
 ];
