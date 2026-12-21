@@ -190,7 +190,7 @@ async function prepareTx(network, req, from) {
   if (!isHexData(data)) throw E.invalid('"data" must be 0x-prefixed hex.');
   if (to === null && data === '0x') throw E.invalid('A transaction without "to" deploys a contract and needs "data".');
   if (req.type != null && !['0x2', '0x02', '0x10', 2, 16].includes(req.type)) {
-    throw E.invalid('Ksarovar only has post-quantum transactions (type 0x10).');
+    throw E.invalid('This wallet sends post-quantum transactions of type 0x10 only. (Blob transactions, type 0x11, are sent with the ksr-wallet command line tool.)');
   }
   let value;
   try {
@@ -348,6 +348,7 @@ async function refreshActivity(network, accounts) {
           from: tx.from,
           to: tx.to,
           value: tx.value,
+          type: tx.type,
           status: 'confirmed',
           block: Number(BigInt(b.number)),
           time: Number(BigInt(b.timestamp)) * 1000,

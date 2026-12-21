@@ -95,7 +95,7 @@ const hash = await provider.request({
 | `eth_requestAccounts`, `wallet_requestPermissions` | Approval window: the user picks the account to share. |
 | `eth_accounts`, `eth_coinbase` | The site's account if connected and unlocked, else `[]` / `null`. |
 | `eth_chainId`, `net_version` | The selected network. |
-| `eth_sendTransaction` | Approval window. The wallet fills nonce (from the node), gas and fees and signs a type `0x10` transaction. |
+| `eth_sendTransaction` | Approval window. The wallet fills nonce (from the node), gas and fees and signs a type `0x10` transaction. A `type` other than `0x2` or `0x10`, including blob transactions (`0x11`), is refused; send blobs with `ksr-wallet send-blob`. |
 | `ksr_signPersonalMessage [message, address?]` | Approval window. Returns `{address, publicKey, signature, message, precompileInput}`. |
 | `ksr_verifyPersonalMessage [address, message, publicKey, signature]` | `true` / `false`, no approval. |
 | `ksr_walletInfo` | Name, version, algorithm, transaction type, message prefix, precompile. |
