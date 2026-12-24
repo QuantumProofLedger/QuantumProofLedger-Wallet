@@ -1,0 +1,33 @@
+# Dependencies (tools/build-vendor.sh installs esbuild and the noble libraries)
+node_modules/
+package-lock.json
+
+# Settings and secrets: never commit
+.env
+.env.*
+!.env.example
+*.keystore.json
+**/mnemonic.txt
+**/*-SECRET-*
+
+# Test output: e2e screenshots (KSR_SCREENSHOTS) and temp profiles go outside
+# the repo; anything written here by mistake stays untracked
+/test-output/
+/tmp/
+/wallet-shots/
+*.log
+
+# Build intermediates of tools/build-vendor.sh
+tools/vendor.body.js
+
+# Packaged extension zips
+*.zip
+*.crx
+*.pem
+
+# OS and editor files
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
