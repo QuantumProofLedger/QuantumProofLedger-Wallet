@@ -15,6 +15,7 @@ package-lock.json
 /test-output/
 /tmp/
 /wallet-shots/
+/shots/
 *.log
 
 # Build intermediates of tools/build-vendor.sh

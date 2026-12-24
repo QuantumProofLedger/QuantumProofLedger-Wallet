@@ -7,8 +7,10 @@
 // The test clicks through the real popup and approval windows and a test dapp.
 //
 // Environment:
-//   KSR_REPO         chain repo: funded dev keystore (secrets/el-keystore/dev.json) and bin/ksr-wallet
-//   KSR_RPC          node RPC (default http://127.0.0.1:8545)
+//   KSR_REPO         chain repo: bin/ksr-wallet, and the funded dev keystore in its secrets/
+//   KSR_SECRETS      secrets folder of the network under test (default: $KSR_REPO/secrets;
+//                    for a profile, e.g. $KSR_REPO/devnets/phase3b/secrets)
+//   KSR_RPC          node RPC (default http://127.0.0.1:8545); the wallet's devnet entry uses it
 //   KSR_FAUCET       faucet app, optional (default http://127.0.0.1:3000; skipped if not running)
 //   KSR_CHROME       Chrome binary (default: Google Chrome on macOS)
 //   KSR_TMP          folder for the throw-away profile and temp files (default: the OS temp folder)
@@ -23,8 +25,9 @@ import { fileURLToPath } from 'node:url';
 
 const EXT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = process.env.KSR_REPO;
-const RPC = process.env.KSR_RPC || 'http://127.0.0.1:8545';
-const FAUCET = process.env.KSR_FAUCET || 'http://127.0.0.1:3000';
+const RPC = (process.env.KSR_RPC || 'http://127.0.0.1:8545').replace(/\/+$/, '');
+const FAUCET = (process.env.KSR_FAUCET || 'http://127.0.0.1:3000').replace(/\/+$/, '');
+const SECRETS = process.env.KSR_SECRETS || (process.env.KSR_REPO ? path.join(process.env.KSR_REPO, 'secrets') : '');
 const CHROME = process.env.KSR_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const SHOTS = process.env.KSR_SCREENSHOTS;
 const HEADFUL = process.argv.includes('--headful');
@@ -203,6 +206,13 @@ async function main() {
     const welcomeTab = await waitFor('welcome tab opened on install', () => [...targets.values()].find((t) => t.url.includes(`${extId}/src/ui/popup.html?view=tab`)), 10000).catch(() => null);
     check('install opens the welcome tab', !!welcomeTab);
     const { s: tab } = await openTab(`chrome-extension://${extId}/src/ui/popup.html?view=tab`, 460, 820);
+    // The wallet's built-in devnet points at 127.0.0.1:8545 and :3000. For another node or
+    // faucet (a network profile on its own ports), store the same entry with those URLs first.
+    if (RPC !== 'http://127.0.0.1:8545' || FAUCET !== 'http://127.0.0.1:3000') {
+      await evaluate(tab, `chrome.storage.local.set({ networks: [{ id: 'ksarovar-devnet', name: 'Ksarovar Devnet',
+        rpcUrl: ${J(RPC)}, chainId: 8897, symbol: 'KSR', explorerUrl: 'http://127.0.0.1:4321', faucetUrl: ${J(FAUCET)},
+        builtin: true }], networkId: 'ksarovar-devnet' }).then(() => true)`);
+    }
     await waitText(tab, 'quantum-safe');
     await shot(tab, '01-welcome');
     await clickText(tab, 'Create a new wallet');
@@ -248,8 +258,8 @@ async function main() {
     check('unlocked keys only in session storage (memory)', sessionVisible);
 
     // ---------------------------------------------------------------- import the funded dev account (keystore from ksr-keygen)
-    const devKs = fs.readFileSync(path.join(REPO, 'secrets/el-keystore/dev.json'), 'utf8');
-    const devPw = fs.readFileSync(path.join(REPO, 'secrets/el-passwords/dev.txt'), 'utf8').trim();
+    const devKs = fs.readFileSync(path.join(SECRETS, 'el-keystore/dev.json'), 'utf8');
+    const devPw = fs.readFileSync(path.join(SECRETS, 'el-passwords/dev.txt'), 'utf8').trim();
     const bad = await ui(tab, 'importAccount', { keystore: devKs, keystorePassword: 'nope' });
     check('keystore: wrong password refused', /Wrong keystore password/.test(bad.error?.message || ''), bad.error?.message);
     const imp = await ui(tab, 'importAccount', { keystore: devKs, keystorePassword: devPw });

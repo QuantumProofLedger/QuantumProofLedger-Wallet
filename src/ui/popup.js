@@ -495,7 +495,7 @@ function activityItem(x, me, i) {
   const value = BigInt(x.value || '0x0');
   const status = x.status === 'pending' ? h('span', { class: 'badge warn', text: 'pending' })
     : x.status === 'failed' ? h('span', { class: 'badge err', text: 'failed' })
-      : h('span', { class: 'badge pq', title: 'Signed with ML-DSA-44 (type 0x10)', text: 'PQ ✓' });
+      : h('span', { class: 'badge pq', title: x.type === '0x11' ? 'Signed with ML-DSA-44 (blob transaction, type 0x11)' : 'Signed with ML-DSA-44 (type 0x10)', text: 'PQ ✓' });
   const who = out ? (x.to ? `To ${nameOr(x.to)}` : 'New contract') : `From ${nameOr(x.from)}`;
   const parts = [who, timeAgo(x.time)];
   if (x.origin) parts.push(host(x.origin));

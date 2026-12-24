@@ -95,7 +95,7 @@ const hash = await provider.request({
 | `eth_requestAccounts`, `wallet_requestPermissions` | Approval window: the user picks the account to share. |
 | `eth_accounts`, `eth_coinbase` | The site's account if connected and unlocked, else `[]` / `null`. |
 | `eth_chainId`, `net_version` | The selected network. |
-| `eth_sendTransaction` | Approval window. The wallet fills nonce (from the node), gas and fees and signs a type `0x10` transaction. |
+| `eth_sendTransaction` | Approval window. The wallet fills nonce (from the node), gas and fees and signs a type `0x10` transaction. A `type` other than `0x2` or `0x10`, including blob transactions (`0x11`), is refused; send blobs with `ksr-wallet send-blob`. |
 | `ksr_signPersonalMessage [message, address?]` | Approval window. Returns `{address, publicKey, signature, message, precompileInput}`. |
 | `ksr_verifyPersonalMessage [address, message, publicKey, signature]` | `true` / `false`, no approval. |
 | `ksr_walletInfo` | Name, version, algorithm, transaction type, message prefix, precompile. |
@@ -161,6 +161,8 @@ With the devnet running (and optionally the faucet on port 3000):
 KSR_REPO=/path/to/QuantumProofLedger-Core npm test        # headless Chrome
 KSR_REPO=… node test/e2e.mjs --headful                     # watch it
 KSR_SCREENSHOTS=/some/dir KSR_REPO=… npm test              # also save screenshots
+# a network profile on its own ports (here the Phase 3b devnet, faucet on 3300):
+KSR_REPO=… KSR_SECRETS=…/devnets/phase3b/secrets KSR_RPC=http://127.0.0.1:18545 KSR_FAUCET=http://127.0.0.1:3300 npm test
 ```
 
 The test loads the extension into a throw-away Chrome profile and runs 43 checks.
