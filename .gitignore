@@ -14,8 +14,6 @@ package-lock.json
 # the repo; anything written here by mistake stays untracked
 /test-output/
 /tmp/
-/wallet-shots/
-/shots/
 *.log
 
 # Build intermediates of tools/build-vendor.sh
@@ -32,3 +30,5 @@ tools/vendor.body.js
 Thumbs.db
 .vscode/
 .idea/
+shots/
+wallet-shots/
